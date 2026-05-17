@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>COSMIC BOW 宇宙弓 产品说明书</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Noto+Serif+SC:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: #fff; }
+body { font-family: 'DM Sans', 'PingFang SC', sans-serif; -webkit-font-smoothing: antialiased; }
+
+.page {
+  width: 150mm;
+  height: 100mm;
+  position: relative;
+  overflow: hidden;
+  background: #fafafe;
+  page-break-after: always;
+}
+
+.layout {
+  width: 100%;
+  height: 100%;
+  padding: 7mm 8mm;
+  display: grid;
+  grid-template-columns: 1fr 35mm;
+  gap: 4mm;
+}
+
+.left { display: flex; flex-direction: column; justify-content: space-between; }
+.header { display: flex; justify-content: space-between; align-items: flex-start; }
+.section-label { font-size: 5pt; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(99,80,180,0.7); margin-bottom: 1.5mm; }
+.title { font-family: 'Playfair Display', serif; font-size: 14pt; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: #1a1a2e; }
+.title-cn { font-family: 'Noto Serif SC', serif; font-size: 9pt; font-weight: 700; color: rgba(30,30,60,0.5); letter-spacing: 0.15em; }
+.divider { width: 10mm; height: 0.4mm; background: linear-gradient(90deg, rgba(99,80,180,0.4), rgba(56,150,200,0.3)); border-radius: 1px; margin: 2mm 0; }
+.footer { display: flex; justify-content: space-between; align-items: flex-end; }
+.footer-left { font-size: 4.5pt; font-weight: 300; color: rgba(0,0,0,0.3); line-height: 1.6; }
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 5pt; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(0,0,0,0.25); }
+.page-num { position: absolute; bottom: 4mm; right: 8mm; font-size: 5pt; color: rgba(0,0,0,0.2); }
+
+/* Right image column */
+.right { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.right img { height: 86mm; width: auto; object-fit: contain; }
+
+/* Cover specific */
+.cover-title { font-family: 'Playfair Display', serif; font-size: 26pt; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #1a1a2e; line-height: 1.1; }
+.cover-sub { font-size: 5.5pt; font-weight: 300; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(0,0,0,0.4); margin-top: 1.5mm; }
+.cover-body { font-size: 6.5pt; font-weight: 300; line-height: 2.2; color: rgba(30,30,60,0.6); }
+
+/* Spec table */
+.spec-table { width: 100%; border-collapse: collapse; margin-top: 2mm; }
+.spec-table th { text-align: left; font-size: 5pt; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(99,80,180,0.7); padding: 1.5mm 2mm; border-bottom: 1px solid rgba(0,0,0,0.08); }
+.spec-table td { font-size: 6pt; font-weight: 400; color: #2a2a4a; padding: 1.5mm 2mm; border-bottom: 1px solid rgba(0,0,0,0.04); }
+.spec-table tr:last-child td { border-bottom: none; }
+
+/* Tuning cards */
+.tuning-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; }
+.tuning-card { padding: 2.5mm; border-radius: 1.5mm; background: rgba(240,238,255,0.5); border: 1px solid rgba(99,80,180,0.08); }
+.tuning-header { display: flex; align-items: baseline; gap: 1.5mm; margin-bottom: 1mm; }
+.tuning-cn { font-family: 'Noto Serif SC', serif; font-size: 8pt; font-weight: 700; color: #1a1a2e; }
+.tuning-en { font-family: 'Playfair Display', serif; font-style: italic; font-size: 5pt; color: rgba(99,80,180,0.5); }
+.tuning-desc { font-size: 5pt; font-weight: 300; line-height: 1.7; color: rgba(30,30,60,0.6); margin-bottom: 1.5mm; }
+.tuning-image { width: 100%; height: 12mm; border-radius: 1mm; background: rgba(240,238,255,0.4); border: 1px dashed rgba(99,80,180,0.15); display: flex; align-items: center; justify-content: center; }
+.tuning-image span { font-size: 4.5pt; color: rgba(0,0,0,0.2); }
+
+/* Step cards */
+.step-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2mm; }
+.step-card { padding: 2mm 2.5mm; border-radius: 1.5mm; background: rgba(240,238,255,0.4); border: 1px solid rgba(99,80,180,0.06); }
+.step-num { font-family: 'Playfair Display', serif; font-size: 9pt; font-weight: 700; color: rgba(99,80,180,0.2); margin-bottom: 0.5mm; }
+.step-title { font-family: 'Noto Serif SC', serif; font-size: 6pt; font-weight: 600; color: #1a1a2e; margin-bottom: 0.8mm; }
+.step-body { font-size: 4.5pt; font-weight: 300; line-height: 1.7; color: rgba(30,30,60,0.6); }
+
+/* Info blocks */
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; }
+.info-block { padding: 2.5mm; border-radius: 1.5mm; background: rgba(240,238,255,0.4); border: 1px solid rgba(99,80,180,0.06); }
+.info-block-title { font-family: 'Noto Serif SC', serif; font-size: 6.5pt; font-weight: 600; margin-bottom: 1mm; color: #1a1a2e; }
+.info-block-body { font-size: 5pt; font-weight: 300; line-height: 1.8; color: rgba(30,30,60,0.6); }
+
+/* Price & QR */
+.price-row { display: flex; justify-content: space-between; align-items: center; padding: 1.5mm 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+.price-row:last-child { border-bottom: none; }
+.price-name { font-size: 7pt; font-weight: 500; color: #1a1a2e; }
+.price-detail { font-size: 5pt; color: rgba(30,30,60,0.45); }
+.price-amount { font-family: 'Playfair Display', serif; font-size: 9pt; font-weight: 700; color: #1a1a2e; }
+.qr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.qr-item { text-align: center; }
+.qr-box { width: 14mm; height: 14mm; margin: 0 auto 1mm; border-radius: 1.5mm; background: rgba(240,238,255,0.5); border: 1px dashed rgba(99,80,180,0.2); display: flex; align-items: center; justify-content: center; }
+.qr-box span { font-size: 4pt; color: rgba(0,0,0,0.2); }
+.qr-label { font-size: 5.5pt; font-weight: 500; color: #1a1a2e; }
+</style>
+</head>
+<body>
+
+<!-- ===== P1: COVER ===== -->
+<div class="page">
+  <div class="layout">
+    <div class="left">
+      <div>
+        <p class="cover-title">COSMIC<br>BOW</p>
+        <p class="cover-sub">Product Manual · Overtone Instrument</p>
+      </div>
+      <div>
+        <p class="section-label">ABOUT THIS INSTRUMENT</p>
+        <p class="cover-body">源自口弦弓的古老血统，一把振动星辰的泛音乐器。2008 年由法国制琴师 Christopher Vila Monasterio 在阿里埃日山区手工创造。每一把，皆为孤品。我们作为 Christopher 在中国大陆的独家合作伙伴，将这把神秘的宇宙弓正式引入东方大陆。</p>
+      </div>
+      <div class="footer">
+        <div class="footer-left">Christopher Vila Monasterio · Ariège, France · Since 2008<br>中国大陆独家合作伙伴</div>
+        <div class="footer-logo">COSMIC BOW</div>
+      </div>
+    </div>
+    <div class="right"><img src="宇宙弓图画.bmp" alt="Cosmic Bow"></div>
+  </div>
+  <div class="page-num">01 / 07</div>
+</div>
+
+<!-- ===== P2: SPECS ===== -->
+<div class="page">
+  <div class="layout">
+    <div class="left">
+      <div>
+        <div class="header"><div><p class="section-label">SPECIFICATIONS</p><p class="title">产品规格</p></div><p class="title-cn">规格参数</p></div>
+        <div class="divider"></div>
+        <table class="spec-table">
+          <tr><th>参数</th><th>标准版</th><th>高级版</th><th>定制款</th></tr>
+          <tr><td>尺寸</td><td>70cm × 8cm</td><td>70cm × 8cm</td><td>可定制</td></tr>
+          <tr><td>琴身材料</td><td>香椿木</td><td>红木 / 檀木</td><td>可选材质</td></tr>
+          <tr><td>琴弦</td><td>6 弦</td><td>8 弦</td><td>可选弦数</td></tr>
+          <tr><td>配件材质</td><td>标准配件</td><td>精选配件</td><td>可选材质</td></tr>
+          <tr><td>演奏方式</td><td colspan="3">手持 / 竖直</td></tr>
+          <tr><td>制作方式</td><td colspan="3">100% 手工制作</td></tr>
+          <tr><td>制作周期</td><td colspan="3">1 – 2 周</td></tr>
+          <tr><td>产地</td><td colspan="3">法国阿里埃日（Ariège, France）</td></tr>
+        </table>
+      </div>
+      <div class="footer"><div class="footer-left">COSMIC BOW · 产品说明书</div><div class="footer-logo">COSMIC BOW</div></div>
+    </div>
+    <div class="right"><img src="宇宙弓图画.bmp" alt="Cosmic Bow"></div>
+  </div>
+  <div class="page-num">02 / 07</div>
+</div>
+
+<!-- ===== P3: TUNING ===== -->
+<div class="page">
+  <div class="layout">
+    <div class="left">
+      <div>
+        <div class="header"><div><p class="section-label">TUNING MODES</p><p class="title">调弦说明</p></div><p class="title-cn">四种音色</p></div>
+        <div class="divider"></div>
+        <div class="tuning-grid">
+          <div class="tuning-card"><div class="tuning-header"><span class="tuning-cn">优美</span><span class="tuning-en">Graceful</span></div><p class="tuning-desc">旋律如流云舒展，高音清脆如星芒，中音温暖如指尖轻触。适合即兴独奏。</p><div class="tuning-image"><span>调弦截图预留</span></div></div>
+          <div class="tuning-card"><div class="tuning-header"><span class="tuning-cn">宁静</span><span class="tuning-en">Serene</span></div><p class="tuning-desc">低频延绵如远山呼吸，泛音轻悬如湖面薄雾。专为冥想、声音疗愈而调谐。</p><div class="tuning-image"><span>调弦截图预留</span></div></div>
+          <div class="tuning-card"><div class="tuning-header"><span class="tuning-cn">明媚</span><span class="tuning-en">Radiant</span></div><p class="tuning-desc">明亮上扬的音色如同阳光穿透晨雾。节奏感强烈，泛音层叠如万花筒般绚烂。</p><div class="tuning-image"><span>调弦截图预留</span></div></div>
+          <div class="tuning-card"><div class="tuning-header"><span class="tuning-cn">忧郁</span><span class="tuning-en">Melancholy</span></div><p class="tuning-desc">音色如水墨般晕染开来，带着一缕克制的哀愁。低音如深夜暗涌，泛音若即若离。</p><div class="tuning-image"><span>调弦截图预留</span></div></div>
+        </div>
+      </div>
+      <div class="footer"><div class="footer-left">COSMIC BOW · 产品说明书</div><div class="footer-logo">COSMIC BOW</div></div>
+    </div>
+    <div class="right"><img src="宇宙弓图画.bmp" alt="Cosmic Bow"></div>
+  </div>
+  <div class="page-num">03 / 07</div>
+</div>
+
+<!-- ===== P4: PLAYING ===== -->
+<div class="page">
+  <div class="layout">
+    <div class="left">
+      <div>
+        <div class="header"><div><p class="section-label">HOW TO PLAY</p><p class="title">演奏说明</p></div><p class="title-cn">基础演奏</p></div>
+        <div class="divider"></div>
+        <div class="step-grid">
+          <div class="step-card"><p class="step-num">01</p><p class="step-title">持琴姿势</p><p class="step-body">一手握住弓身中段，将宇宙弓竖直持于面前。弓身末端轻轻贴近嘴唇，保持口腔微张。</p></div>
+          <div class="step-card"><p class="step-num">02</p><p class="step-title">敲击发声</p><p class="step-body">另一手持小木棍，轻敲琴弦中段。力度均匀柔和，让弦自然振动。</p></div>
+          <div class="step-card"><p class="step-num">03</p><p class="step-title">口腔共鸣</p><p class="step-body">弦振动时，缓慢改变口腔形状。口腔即是你的音色滤波器，不同口型产生不同泛音。</p></div>
+          <div class="step-card"><p class="step-num">04</p><p class="step-title">呼吸配合</p><p class="step-body">在弦振动时轻轻呼气或吸气，气流与弦振动产生共振，创造独特的呼吸音色。</p></div>
+          <div class="step-card"><p class="step-num">05</p><p class="step-title">敲击位置</p><p class="step-body">改变敲击位置：靠近中心音色浑厚，靠近末端音色清亮。不同位置激发不同泛音。</p></div>
+          <div class="step-card"><p class="step-num">06</p><p class="step-title">节奏练习</p><p class="step-body">从等间距敲击开始，逐步尝试快慢交替、强弱变化，形成有韵律的旋律线条。</p></div>
+        </div>
+      </div>
+      <div class="footer"><div class="footer-left">COSMIC BOW · 产品说明书</div><div class="footer-logo">COSMIC BOW</div></div>
+    </div>
+    <div class="right"><img src="宇宙弓图画.bmp" alt="Cosmic Bow"></div>
+  </div>
+  <div class="page-num">04 / 07</div>
+</div>
+
+<!-- ===== P5: ADVANCED ===== -->
+<div class="page">
+  <div class="layout">
+    <div class="left">
+      <div>
+        <div class="header"><div><p class="section-label">ADVANCED TECHNIQUES</p><p class="title">进阶技巧</p></div><p class="title-cn">高级演奏</p></div>
+        <div class="divider"></div>
+        <div class="step-grid">
+          <div class="step-card"><p class="step-num">A</p><p class="step-title">泛音叠加</p><p class="step-body">弦振动未消失时再次敲击，让多层泛音叠加，构建丰富的音频层次。</p></div>
+          <div class="step-card"><p class="step-num">B</p><p class="step-title">哇音效果</p><p class="step-body">快速交替张合口腔，产生类似合成器的哇音效果，最具辨识度的技巧。</p></div>
+          <div class="step-card"><p class="step-num">C</p><p class="step-title">节点触弦</p><p class="step-body">敲击同时轻触弦的 1/2、1/3 节点位置，激发纯净空灵的泛音。</p></div>
+          <div class="step-card"><p class="step-num">D</p><p class="step-title">喉音共鸣</p><p class="step-body">演奏时加入低沉喉音哼鸣，人声与弦音融合产生脉动的声音质感。</p></div>
+          <div class="step-card"><p class="step-num">E</p><p class="step-title">弓身打击</p><p class="step-body">用指节轻叩弓身木材，将弦音与打击交替，一人完成旋律与节奏双重演绎。</p></div>
+          <div class="step-card"><p class="step-num">F</p><p class="step-title">动态控制</p><p class="step-body">改变嘴唇与弓身距离控制音量。贴近时饱满，远离时空灵泛音突出。</p></div>
+        </div>
+      </div>
+      <div class="footer"><div class="footer-left">COSMIC BOW · 产品说明书</div><div class="footer-logo">COSMIC BOW</div></div>
+    </div>
+    <div class="right"><img src="宇宙弓图画.bmp" alt="Cosmic Bow"></div>
+  </div>
+  <div class="page-num">05 / 07</div>
+</div>
+
+<!-- ===== P6: CARE ===== -->
+<div class="page">
+  <div class="layout">
+    <div class="left">
+      <div>
+        <div class="header"><div><p class="section-label">CARE & SELECTION</p><p class="title">保养与选购</p></div><p class="title-cn">使用指南</p></div>
+        <div class="divider"></div>
+        <div class="info-grid">
+          <div class="info-block"><p class="info-block-title">日常保养</p><p class="info-block-body">· 避免长时间暴晒或浸泡水中<br>· 每次使用后用干布擦拭弓身及琴弦<br>· 定期检查琴弦张力<br>· 存放于干燥通风处，建议使用琴袋<br>· 避免剧烈碰撞或挤压弓身</p></div>
+          <div class="info-block"><p class="info-block-title">版本选择建议</p><p class="info-block-body"><b>标准版</b>（香椿木·6弦）→ 入门日常<br><b>高级版</b>（红木/檀木·8弦）→ 进阶疗愈<br><b>定制款</b>（自选材质）→ 专属乐器</p></div>
+          <div class="info-block"><p class="info-block-title">适用场景</p><p class="info-block-body">· 个人冥想与声音疗愈<br>· 即兴演奏与音乐创作<br>· 户外音乐聚会<br>· 影视配乐与声音设计<br>· 瑜伽/颂钵课堂辅助</p></div>
+          <div class="info-block"><p class="info-block-title">注意事项</p><p class="info-block-body">· 初次使用前请阅读完整演奏说明<br>· 演奏时力度适中，避免过度敲击<br>· 木材会随时间产生自然色泽变化<br>· 如需更换琴弦请联系客服指导</p></div>
+        </div>
+      </div>
+      <div class="footer"><div class="footer-left">COSMIC BOW · 产品说明书</div><div class="footer-logo">COSMIC BOW</div></div>
+    </div>
+    <div class="right"><img src="宇宙弓图画.bmp" alt="Cosmic Bow"></div>
+  </div>
+  <div class="page-num">06 / 07</div>
+</div>
+
+<!-- ===== P7: CONTACT ===== -->
+<div class="page">
+  <div class="layout">
+    <div class="left">
+      <div>
+        <div class="header"><div><p class="section-label">CONTACT & PRICING</p><p class="title">联系我们</p></div><p class="title-cn">购买咨询</p></div>
+        <div class="divider"></div>
+        <p class="section-label" style="margin-top:1mm;">PRICING</p>
+        <div style="margin-bottom:2mm;">
+          <div class="price-row"><div><p class="price-name">标准版</p><p class="price-detail">香椿木 · 6 弦 · 标准配件</p></div><p class="price-amount">¥1,500</p></div>
+          <div class="price-row"><div><p class="price-name">高级版</p><p class="price-detail">红木 / 檀木 · 8 弦 · 精选配件</p></div><p class="price-amount">¥1,800</p></div>
+          <div class="price-row"><div><p class="price-name">定制款</p><p class="price-detail">可选琴身材质 / 琴弦 / 配件材质</p></div><p class="price-amount">询价</p></div>
+        </div>
+        <div class="divider"></div>
+        <p class="section-label">CONTACT US · 扫码联系</p>
+        <div class="qr-grid">
+          <div class="qr-item"><div class="qr-box"><span>二维码预留</span></div><p class="qr-label">小红书</p></div>
+          <div class="qr-item"><div class="qr-box"><span>二维码预留</span></div><p class="qr-label">抖音</p></div>
+          <div class="qr-item"><div class="qr-box"><span>二维码预留</span></div><p class="qr-label">淘宝</p></div>
+        </div>
+      </div>
+      <div class="footer"><div class="footer-left">Christopher Vila Monasterio · Ariège, France · Since 2008<br>中国大陆独家合作伙伴 · 100% Handcrafted</div><div class="footer-logo">COSMIC BOW</div></div>
+    </div>
+    <div class="right"><img src="宇宙弓图画.bmp" alt="Cosmic Bow"></div>
+  </div>
+  <div class="page-num">07 / 07</div>
+</div>
+
+</body>
+</html>

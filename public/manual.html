@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Cosmic Bow 产品说明书</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=ZCOOL+XiaoWei&display=swap');
+
+  @page {
+    size: 180mm 180mm;
+    margin: 0;
+  }
+
+  :root {
+    --gold: #c9a96e;
+    --gold-light: #e2d4b7;
+    --dark: #1a1a1a;
+    --text: #e8e4dc;
+    --text-muted: #9a9590;
+    --bg: #111111;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'ZCOOL XiaoWei', 'STXingkai', 'KaiTi', serif;
+    background: #333;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    width: 180mm;
+    height: 180mm;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20mm;
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 12mm;
+    left: 12mm;
+    right: 12mm;
+    bottom: 12mm;
+    border: 0.5px solid rgba(201, 169, 110, 0.08);
+    pointer-events: none;
+  }
+
+  .page-top {
+    justify-content: flex-start;
+    padding-top: 24mm;
+  }
+
+  /* ===== CORNER ORNAMENTS ===== */
+  .page::after {
+    content: '';
+    position: absolute;
+    top: 12mm;
+    left: 12mm;
+    width: 16px;
+    height: 16px;
+    border-top: 1px solid var(--gold);
+    border-left: 1px solid var(--gold);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .corner-br::after {
+    top: auto !important;
+    left: auto !important;
+    bottom: 12mm;
+    right: 12mm;
+    border-top: none;
+    border-left: none;
+    border-bottom: 1px solid var(--gold);
+    border-right: 1px solid var(--gold);
+  }
+
+  /* ===== PAGE NUMBER ===== */
+  .page-num {
+    position: absolute;
+    bottom: 12mm;
+    font-family: 'Alex Brush', serif;
+    font-size: 8pt;
+    color: rgba(201, 169, 110, 0.4);
+    letter-spacing: 0.1em;
+  }
+
+  .page-num-left { left: 20mm; }
+  .page-num-right { right: 20mm; }
+
+  /* ===== COVER ===== */
+  .cover {
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .cover-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 32px;
+  }
+
+  .cover-logo::after {
+    content: '';
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .cover-title {
+    font-family: 'Alex Brush', serif;
+    font-size: 28pt;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .cover-sub {
+    font-size: 8pt;
+    letter-spacing: 0.6em;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+  }
+
+  .cover-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    margin: 0 auto 24px;
+  }
+
+  .cover-quote {
+    font-size: 9pt;
+    font-style: italic;
+    color: var(--text-muted);
+    line-height: 2.2;
+    max-width: 260px;
+  }
+
+  /* ===== SECTION HEADER ===== */
+  .sec-num {
+    font-family: 'Alex Brush', serif;
+    font-size: 7pt;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .sec-title {
+    font-size: 16pt;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .sec-title-en {
+    font-family: 'Alex Brush', serif;
+    font-size: 8pt;
+    font-style: italic;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  .sec-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), rgba(201, 169, 110, 0.1), transparent);
+    margin-bottom: 20px;
+  }
+
+  /* ===== BODY ===== */
+  .body {
+    font-size: 9pt;
+    line-height: 2.2;
+    font-weight: 300;
+    color: var(--text);
+  }
+
+  .body + .body { margin-top: 10px; }
+
+  .hl { color: var(--gold-light); font-weight: 400; }
+
+  .quote {
+    border-left: 1.5px solid var(--gold);
+    padding-left: 16px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 8.5pt;
+    line-height: 2.2;
+  }
+
+  /* ===== IMAGE PLACEHOLDER ===== */
+  .img-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px dashed rgba(201, 169, 110, 0.2);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 16px 0;
+    background: rgba(201, 169, 110, 0.02);
+  }
+
+  .img-placeholder.square {
+    aspect-ratio: 1 / 1;
+  }
+
+  .img-placeholder.wide {
+    aspect-ratio: 2.5 / 1;
+  }
+
+  .img-row {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .img-row .img-placeholder {
+    flex: 1;
+    margin: 0;
+    aspect-ratio: 1 / 1;
+  }
+
+  .img-label {
+    font-size: 7pt;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ===== SPECS ===== */
+  .specs {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    border: 0.5px solid rgba(201, 169, 110, 0.15);
+  }
+
+  .specs tr { border-bottom: 1px solid rgba(201, 169, 110, 0.08); }
+
+  .specs td {
+    padding: 8px 12px;
+    font-size: 8.5pt;
+    vertical-align: top;
+  }
+
+  .specs td:first-child {
+    color: var(--gold-light);
+    width: 38%;
+    letter-spacing: 0.03em;
+    font-weight: 400;
+    background: rgba(201, 169, 110, 0.03);
+  }
+
+  .specs td:last-child { font-weight: 300; }
+
+  /* ===== STEPS ===== */
+  .step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 18px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border-left: 2px solid rgba(201, 169, 110, 0.2);
+    background: linear-gradient(90deg, rgba(201, 169, 110, 0.03), transparent);
+  }
+
+  .step-n {
+    font-family: 'Alex Brush', serif;
+    font-size: 18pt;
+    color: var(--gold);
+    opacity: 0.6;
+    line-height: 1;
+    min-width: 28px;
+  }
+
+  .step-body h4 {
+    font-size: 9.5pt;
+    font-weight: 500;
+    margin-bottom: 3px;
+    color: var(--gold-light);
+  }
+
+  .step-body p {
+    font-size: 8.5pt;
+    color: var(--text-muted);
+    line-height: 2;
+    font-weight: 300;
+  }
+
+  /* ===== TECH CARDS ===== */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .tech-card {
+    padding: 16px 14px;
+    border: 1px solid rgba(201, 169, 110, 0.2);
+    border-radius: 6px;
+    background: linear-gradient(135deg, rgba(201, 169, 110, 0.05), rgba(201, 169, 110, 0.01));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tech-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0.5;
+  }
+
+  .tech-card h4 {
+    font-size: 9.5pt;
+    color: var(--gold-light);
+    margin-bottom: 2px;
+  }
+
+  .tech-card .en {
+    font-family: 'Alex Brush', serif;
+    font-size: 7pt;
+    font-style: italic;
+    color: var(--gold);
+    opacity: 0.6;
+    margin-bottom: 8px;
+  }
+
+  .tech-card p {
+    font-size: 7.5pt;
+    color: var(--text-muted);
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  /* ===== CARE LIST ===== */
+  .care-list {
+    list-style: none;
+    margin: 12px 0;
+  }
+
+  .care-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(201, 169, 110, 0.06);
+    font-size: 8.5pt;
+    font-weight: 300;
+    padding-left: 14px;
+    position: relative;
+    line-height: 2;
+  }
+
+  .care-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 5px;
+    height: 5px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+
+  /* ===== BACK COVER ===== */
+  .back-cover {
+    align-items: center;
+    text-align: center;
+  }
+
+  .back-brand {
+    font-family: 'Alex Brush', serif;
+    font-size: 14pt;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    margin-bottom: 12px;
+  }
+
+  .back-info {
+    font-size: 7.5pt;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    line-height: 2.8;
+  }
+</style>
+</head>
+<body>
+
+<!-- P1: 封面 -->
+<div class="page cover">
+  <div class="cover-logo"></div>
+  <h1 class="cover-title">COSMIC BOW</h1>
+  <p class="cover-sub">产 品 说 明 书</p>
+  <div class="cover-line"></div>
+  <p class="cover-quote">"放下技巧，俯身于宇宙，<br>弦音自会回应。"</p>
+</div>
+
+<!-- P2: 封面内页 - 产品图 -->
+<div class="page">
+  <div class="img-placeholder square" style="width:100%; aspect-ratio:1/1;">
+    <span class="img-label">产品全貌图</span>
+  </div>
+  <span class="page-num page-num-right">02</span>
+</div>
+
+<!-- P3: 品牌故事 -->
+<div class="page page-top corner-br">
+  <span class="sec-num">01</span>
+  <h2 class="sec-title">品牌故事</h2>
+  <p class="sec-title-en">The Story</p>
+  <div class="sec-divider"></div>
+  <p class="body">
+    2008 年，制琴师 <span class="hl">Christopher Vila Monasterio</span> 在法国南部阿里埃日山区的工坊里，用双手创造出了第一把 Cosmic Bow。它属于口弦琴家族 — 人类最古老的弦乐器形态之一。
+  </p>
+  <p class="body">
+    弓身木材精选自香椿木、红木与檀木，经过手工打磨与精密调音系统的雕琢。演奏者的口腔成为动态共鸣腔，每一口呼吸都在塑造独一无二的泛音色彩。
+  </p>
+  <span class="page-num page-num-left">03</span>
+</div>
+
+<!-- P4: 品牌故事续 + 合作伙伴 -->
+<div class="page page-top">
+  <div class="img-placeholder">
+    <span class="img-label">Christopher 工坊 / 制琴过程</span>
+  </div>
+  <p class="body">
+    如今，我们已成为 Christopher 在中国大陆的<span class="hl">独家合作伙伴</span>。这份跨越欧亚大陆的联结，将神秘的宇宙弓正式引入东方，让更多人得以触碰这把来自法兰西工匠之手的泛音乐器。
+  </p>
+  <div class="quote">
+    "这把乐器只向真正臣服的心敞开 — 放下技巧，俯身于宇宙，弦音自会回应。"<br>
+    — Christopher Vila Monasterio
+  </div>
+  <span class="page-num page-num-right">04</span>
+</div>
+
+<!-- P5: 产品参数 -->
+<div class="page page-top corner-br">
+  <span class="sec-num">02</span>
+  <h2 class="sec-title">产品参数</h2>
+  <p class="sec-title-en">Specifications</p>
+  <div class="sec-divider"></div>
+  <table class="specs">
+    <tr><td>产品名称</td><td>Cosmic Bow / 宇宙弓</td></tr>
+    <tr><td>产品类型</td><td>泛音乐器（口弦琴家族）</td></tr>
+    <tr><td>尺寸</td><td>长 70cm × 宽 8cm</td></tr>
+    <tr><td>弓身材料</td><td>标准版：香椿木<br>高级版：红木 / 檀木</td></tr>
+    <tr><td>琴弦规格</td><td>标准版：6 根 / 高级版：8 根</td></tr>
+    <tr><td>制作方式</td><td>100% 手工制作</td></tr>
+    <tr><td>产地</td><td>法国阿里埃日</td></tr>
+    <tr><td>创始人</td><td>Christopher Vila Monasterio</td></tr>
+  </table>
+  <span class="page-num page-num-left">05</span>
+</div>
+
+<!-- P6: 产品图 -->
+<div class="page page-top">
+  <div class="img-row">
+    <div class="img-placeholder"><span class="img-label">正面</span></div>
+    <div class="img-placeholder"><span class="img-label">细节</span></div>
+  </div>
+  <div class="img-placeholder wide">
+    <span class="img-label">产品侧面全长展示</span>
+  </div>
+  <span class="page-num page-num-right">06</span>
+</div>
+
+<!-- P7: 操作说明 -->
+<div class="page page-top corner-br">
+  <span class="sec-num">03</span>
+  <h2 class="sec-title">操作说明</h2>
+  <p class="sec-title-en">How to Play</p>
+  <div class="sec-divider"></div>
+  <div class="step">
+    <span class="step-n">1</span>
+    <div class="step-body">
+      <h4>握持</h4>
+      <p>一手握住弓身中段，将弓的一端轻轻贴于嘴唇前方。口腔微微张开，形成共鸣腔。支持水平握持与垂直"谐波勺"握持两种方式。</p>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-n">2</span>
+    <div class="step-body">
+      <h4>击弦</h4>
+      <p>另一只手持小木棍，轻轻敲击琴弦。力度无需过大，让弦自然振动。不同敲击位置和力度会产生不同的泛音层次。</p>
+    </div>
+  </div>
+  <span class="page-num page-num-left">07</span>
+</div>
+
+<!-- P8: 操作说明续 -->
+<div class="page page-top">
+  <div class="step">
+    <span class="step-n">3</span>
+    <div class="step-body">
+      <h4>塑音</h4>
+      <p>通过改变口腔形状、舌头位置和呼吸节奏来塑造音色。口腔越大，低频越明显；口腔收窄，高频泛音越突出。</p>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-n">4</span>
+    <div class="step-body">
+      <h4>呼吸</h4>
+      <p>配合呼吸节奏演奏。吸气与呼气时弦音呈现不同共鸣特征。缓慢深呼吸适合冥想，快速呼吸适合节奏性演奏。</p>
+    </div>
+  </div>
+  <div class="img-row">
+    <div class="img-placeholder"><span class="img-label">水平握持</span></div>
+    <div class="img-placeholder"><span class="img-label">谐波勺握持</span></div>
+  </div>
+  <span class="page-num page-num-right">08</span>
+</div>
+
+<!-- P9: 演奏技巧 - 四种调弦 -->
+<div class="page page-top corner-br">
+  <span class="sec-num">04</span>
+  <h2 class="sec-title">演奏技巧</h2>
+  <p class="sec-title-en">Techniques</p>
+  <div class="sec-divider"></div>
+  <p class="body" style="margin-bottom:12px;">四种调弦模式，对应不同的音色气质与演奏场景。</p>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <h4>优美</h4>
+      <p class="en">Graceful</p>
+      <p>高音清脆如星芒，中音温暖如指尖轻触。适合即兴独奏。</p>
+    </div>
+    <div class="tech-card">
+      <h4>宁静</h4>
+      <p class="en">Serene</p>
+      <p>低频如远山呼吸，泛音如湖面薄雾。专为冥想疗愈调谐。</p>
+    </div>
+    <div class="tech-card">
+      <h4>明媚</h4>
+      <p class="en">Radiant</p>
+      <p>明亮上扬如阳光穿透晨雾。节奏感强，适合户外聚会。</p>
+    </div>
+    <div class="tech-card">
+      <h4>忧郁</h4>
+      <p class="en">Melancholy</p>
+      <p>音色如水墨晕染，克制的哀愁。适合情感表达与配乐。</p>
+    </div>
+  </div>
+  <span class="page-num page-num-left">09</span>
+</div>
+
+<!-- P10: 进阶技巧 -->
+<div class="page page-top">
+  <p class="body" style="margin-bottom:16px;"><span class="hl">进阶技巧</span></p>
+  <div class="step">
+    <span class="step-n">A</span>
+    <div class="step-body">
+      <h4>泛音叠加</h4>
+      <p>轻触琴弦节点位置，激发空灵的泛音序列。结合口腔变化，将单次振动层层叠加，构建丰富的音频空间。</p>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-n">B</span>
+    <div class="step-body">
+      <h4>节奏打击</h4>
+      <p>使用木棍以不同节奏敲击琴弦，改变敲击位置和力度，创造出打击乐般的节奏层次与穿透力。</p>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-n">C</span>
+    <div class="step-body">
+      <h4>口腔滤波</h4>
+      <p>将口腔作为动态滤波器，快速改变共鸣腔大小，产生类似电音合成器的"哇音"效果。这是宇宙弓最具辨识度的声音特征。</p>
+    </div>
+  </div>
+  <div class="img-placeholder">
+    <span class="img-label">演奏技巧示意图</span>
+  </div>
+  <span class="page-num page-num-right">10</span>
+</div>
+
+<!-- P11: 保养事项 -->
+<div class="page page-top corner-br">
+  <span class="sec-num">05</span>
+  <h2 class="sec-title">保养事项</h2>
+  <p class="sec-title-en">Care & Maintenance</p>
+  <div class="sec-divider"></div>
+  <ul class="care-list">
+    <li>演奏后用干燥柔软的布轻轻擦拭弓身和琴弦</li>
+    <li>存放于干燥通风处，避免长时间暴晒或潮湿</li>
+    <li>天然木材会随时间产生细微色泽变化，属正常现象</li>
+    <li>定期检查琴弦张力，如有松弛可轻微调整</li>
+    <li>避免与硬物碰撞，建议使用附带收纳袋存放</li>
+    <li>切勿使用化学清洁剂，清水微湿布即可</li>
+    <li>长期不使用时，建议松弦存放以减轻弓身压力</li>
+  </ul>
+  <span class="page-num page-num-left">11</span>
+</div>
+
+<!-- P12: 封底 -->
+<div class="page back-cover">
+  <div class="cover-logo" style="margin-bottom:24px;"></div>
+  <p class="back-brand">COSMIC BOW</p>
+  <div class="back-info">
+    <p>100% HANDCRAFTED IN FRANCE</p>
+    <p>中国大陆独家合作伙伴</p>
+    <p style="margin-top:20px; opacity:0.6;">如有任何问题，请通过购买平台联系客服</p>
+  </div>
+</div>
+
+</body>
+</html>

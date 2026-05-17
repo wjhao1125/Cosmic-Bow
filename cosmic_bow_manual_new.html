@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>COSMIC BOW 宇宙弓 产品说明书</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Noto+Serif+SC:wght@300;400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0d0b1a; 
+    color: #ffffff;
+    font-family: 'Noto Serif SC', serif;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    background: #0d0b1a;
+    margin: 0 auto; 
+  }
+
+  /* Cosmic Background Image */
+  .cosmic-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('网页背景.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.8; 
+    mix-blend-mode: screen;
+    z-index: 1;
+  }
+
+  /* Holographic Gradient Overlay */
+  .holo-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(139,163,232,0.4) 0%, rgba(205,164,246,0.3) 30%, rgba(144,224,239,0.3) 60%, rgba(180,160,229,0.4) 100%);
+    z-index: 2;
+  }
+
+  /* Glowing shapes for holographic effect */
+  .glow-1 {
+    position: absolute;
+    top: -150px;
+    left: -150px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(144, 224, 239, 0.4) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+    z-index: 2;
+  }
+
+  .glow-2 {
+    position: absolute;
+    bottom: -200px;
+    right: -100px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(205, 164, 246, 0.4) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+    z-index: 2;
+  }
+
+  .glow-3 {
+    position: absolute;
+    top: 40%;
+    left: 10%;
+    width: 900px;
+    height: 200px;
+    background: radial-gradient(ellipse, rgba(139, 163, 232, 0.3) 0%, rgba(255,255,255,0) 70%);
+    transform: rotate(35deg);
+    z-index: 2;
+  }
+
+  /* Star elements */
+  .stars {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)), radial-gradient(1px 1px at 40px 70px, #ffffff, rgba(0,0,0,0)), radial-gradient(1px 1px at 50px 160px, #ffffff, rgba(0,0,0,0)), radial-gradient(1.5px 1.5px at 90px 40px, #ffffff, rgba(0,0,0,0)), radial-gradient(1.5px 1.5px at 130px 80px, #ffffff, rgba(0,0,0,0)), radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.8), rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    opacity: 0.5;
+    z-index: 2;
+  }
+
+  .layout {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    padding: 20mm 25mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ===== Page 1 Title ===== */
+  .title-block {
+    position: relative;
+    margin-top: 30mm;
+  }
+
+  .title-base {
+    font-family: 'Playfair Display', serif;
+    font-size: 75px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-shadow: 0px 4px 20px rgba(139,163,232,0.6);
+    line-height: 1.1;
+  }
+
+  .title-script {
+    position: absolute;
+    top: -20px;
+    left: 100px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 110px;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 0 25px rgba(205,164,246, 0.9);
+    transform: rotate(-5deg);
+  }
+
+  .title-sub {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 5px;
+    color: rgba(255,255,255,0.9);
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  }
+
+  .cn-vertical {
+    position: absolute;
+    top: 50mm;
+    right: 35mm;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: 80px;
+    letter-spacing: 25px;
+    font-weight: 300;
+    text-shadow: 0 0 25px rgba(139,163,232,0.5);
+    z-index: 10;
+  }
+
+  /* ===== Page 1 Info ===== */
+  .info-section {
+    margin-top: auto;
+    margin-bottom: 30mm;
+    max-width: 70%;
+    background: rgba(13, 11, 26, 0.4);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  }
+
+  .info-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-style: italic;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    color: #cda4f6;
+  }
+
+  .info-body {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 2.2;
+    letter-spacing: 1.5px;
+  }
+
+  .info-highlight {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    display: inline;
+    color: #90e0ef;
+  }
+
+  .footer-mark {
+    position: absolute;
+    bottom: 25mm;
+    right: 25mm;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    z-index: 10;
+  }
+
+  /* ===== Page 2 ===== */
+  .p2-title-block {
+    position: relative;
+    margin-bottom: 15mm;
+  }
+
+  .p2-title-base {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-shadow: 0 4px 15px rgba(139,163,232,0.6);
+  }
+
+  .p2-title-script {
+    position: absolute;
+    top: -15px;
+    left: 80px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 80px;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 0 25px rgba(205,164,246, 0.9);
+    transform: rotate(-5deg);
+  }
+
+  .p2-cn-vertical {
+    position: absolute;
+    top: 25mm;
+    right: 25mm;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: 45px;
+    letter-spacing: 15px;
+    font-weight: 300;
+    text-shadow: 0 0 15px rgba(139,163,232,0.5);
+    z-index: 10;
+  }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px 30px;
+    margin-bottom: 20mm;
+    max-width: 85%;
+  }
+
+  .spec-item {
+    border-left: 2px solid rgba(144, 224, 239, 0.5);
+    padding-left: 15px;
+  }
+
+  .spec-label {
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 5px;
+  }
+
+  .spec-value {
+    font-size: 18px;
+    font-weight: 400;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  }
+
+  .spec-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #cda4f6;
+  }
+
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, #cda4f6, #90e0ef);
+    margin: 15mm 0;
+  }
+
+  .tuning-section {
+    margin-bottom: 10mm;
+  }
+
+  .tuning-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .tuning-card {
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(13, 11, 26, 0.5);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s;
+  }
+
+  .tuning-cn {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    background: linear-gradient(90deg, #fff, #cda4f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .tuning-en {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: #90e0ef;
+    margin-bottom: 10px;
+  }
+
+  .tuning-desc {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .purchase-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+  }
+
+  .purchase-item {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 2;
+  }
+
+  .purchase-platform {
+    font-weight: 700;
+    color: #cda4f6;
+  }
+
+  .p2-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: auto;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.6);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div class="page">
+  <div class="cosmic-bg"></div>
+  <div class="holo-bg"></div>
+  <div class="stars"></div>
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+  <div class="glow-3"></div>
+
+  <div class="cn-vertical">宇宙弓</div>
+
+  <div class="layout">
+    <div class="title-block">
+      <div class="title-script">Cosmic</div>
+      <div class="title-base">COSMIC<br>BOW</div>
+      <div class="title-sub">Overtone Instrument · Product Specification</div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-label">About This Instrument</div>
+      <div class="info-body">
+        源自口弦弓的古老血统，一把振动星辰的泛音乐器。<br>
+        <span class="info-highlight">2008</span> 年由法国制琴师 Christopher Vila Monasterio<br>
+        在阿里埃日山区手工创造。每一把，皆为孤品。<br><br>
+        我们作为 Christopher 在中国大陆的独家合作伙伴，<br>
+        将这把神秘的宇宙弓正式引入东方大陆。
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-mark">COSMIC BOW</div>
+</div>
+
+<!-- Page 2 -->
+<div class="page">
+  <div class="cosmic-bg"></div>
+  <div class="holo-bg"></div>
+  <div class="stars"></div>
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+
+  <div class="p2-cn-vertical">产品规格</div>
+
+  <div class="layout">
+    <div class="p2-title-block">
+      <div class="p2-title-script">Specs</div>
+      <div class="p2-title-base">SPECIFICATION</div>
+      <div class="title-sub" style="margin-top: 5px;">Handcrafted Details</div>
+    </div>
+
+    <div class="specs-grid">
+      <div class="spec-item">
+        <div class="spec-label">尺寸 Dimensions</div>
+        <div class="spec-value"><span class="spec-number">70</span> cm × 8 cm</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">制作方式 Craft</div>
+        <div class="spec-value">100% 手工制作</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">标准版 Standard</div>
+        <div class="spec-value">香椿木 · 6 弦 · ¥<span class="spec-number">1,500</span></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">高级版 Premium</div>
+        <div class="spec-value">红木 / 檀木 · 8 弦 · ¥<span class="spec-number">1,800</span></div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">演奏方式 Playing</div>
+        <div class="spec-value">水平握持 / 谐波勺垂直握持</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">制作周期 Lead Time</div>
+        <div class="spec-value">约 4 – 6 周</div>
+      </div>
+    </div>
+
+    <div class="tuning-section">
+      <div class="info-label" style="font-size:20px; margin-bottom:15px; color:#cda4f6;">Tuning Modes · 四种调弦</div>
+      <div class="tuning-grid">
+        <div class="tuning-card">
+          <div class="tuning-cn">优美</div>
+          <div class="tuning-en">Graceful</div>
+          <div class="tuning-desc">旋律如流云舒展，高音清脆如星芒，中音温暖如指尖轻触。适合即兴独奏。</div>
+        </div>
+        <div class="tuning-card">
+          <div class="tuning-cn">宁静</div>
+          <div class="tuning-en">Serene</div>
+          <div class="tuning-desc">低频延绵如远山呼吸，泛音轻悬如湖面薄雾。专为冥想、声音疗愈而调谐。</div>
+        </div>
+        <div class="tuning-card">
+          <div class="tuning-cn">明媚</div>
+          <div class="tuning-en">Radiant</div>
+          <div class="tuning-desc">明亮上扬的音色如同阳光穿透晨雾。节奏感强烈，泛音层叠如绚烂万花筒。</div>
+        </div>
+        <div class="tuning-card">
+          <div class="tuning-cn">忧郁</div>
+          <div class="tuning-en">Melancholy</div>
+          <div class="tuning-desc">音色如水墨般晕染，带一缕克制的哀愁。低音如深夜暗涌，泛音若即若离。</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="info-label" style="font-size:20px; margin-bottom:15px; color:#cda4f6;">How to Purchase · 购买方式</div>
+      <div class="purchase-grid">
+        <div class="purchase-item">
+          <span class="purchase-platform">小红书</span> · 官方店铺<br>
+          <span class="purchase-platform">抖音</span> · 小店
+        </div>
+        <div class="purchase-item">
+          <span class="purchase-platform">淘宝</span> · 官方店铺<br>
+          <span class="purchase-platform">闲鱼</span> · 瑕疵款 7 折
+        </div>
+      </div>
+      <div class="purchase-item" style="margin-top: 10px;">客服统一通过各平台线上沟通</div>
+    </div>
+
+    <div class="p2-footer">
+      <div>
+        Christopher Vila Monasterio · Ariège, France · Since 2008<br>
+        中国大陆独家合作伙伴
+      </div>
+      <div class="footer-mark" style="position: static;">COSMIC BOW</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
